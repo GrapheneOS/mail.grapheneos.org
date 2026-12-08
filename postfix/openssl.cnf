@@ -7,4 +7,5 @@ ssl_conf = postfix_ssl_conf
 system_default = postfix_system_default
 
 [postfix_system_default]
+Groups = *X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024/X448:secp521r1/*secp384r1/X25519:secp256r1
 SignatureAlgorithms = ECDSA+SHA256:ECDSA+SHA384:ECDSA+SHA512:RSA-PSS+SHA256:RSA-PSS+SHA384:RSA-PSS+SHA512:RSA+SHA256:RSA+SHA384:RSA+SHA512
