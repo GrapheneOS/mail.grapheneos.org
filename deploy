@@ -24,13 +24,15 @@ rsync -r --delete dovecot/sieve/ $remote:/etc/dovecot/sieve/
 ssh $remote 'groupadd -rf dovecot-auth &&
 sievec /etc/dovecot/sieve/default.sieve'
 rsync --chmod=640 --chown root:dovecot-auth private/dovecot/{cleanup.sh,passwd,shadow} $remote:/etc/dovecot/
+rsync --chmod=755 update-mail-directories $remote:/usr/local/bin/
 
 rsync valkey/valkey.conf $remote:/etc/valkey/valkey.conf
 ssh $remote 'usermod -aG valkey rspamd &&
 mkdir -p /var/spool/postfix/{dovecot,rspamd} &&
 chmod 750 /var/spool/postfix/{dovecot,rspamd} &&
 chown postfix:postfix /var/spool/postfix/dovecot &&
-chown rspamd:postfix /var/spool/postfix/rspamd'
+chown rspamd:postfix /var/spool/postfix/rspamd &&
+update-mail-directories'
 rsync -rL --delete rspamd/{local.d,override.d} $remote:/etc/rspamd/
 rsync -rL --delete --chown root:rspamd --chmod=D750,F640 dkim $remote:/etc/
 rsync --chmod=600 private/rspamd.env $remote:/etc/rspamd.env
