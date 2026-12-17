@@ -1,0 +1,20 @@
+#!/bin/bash
+
+set -o errexit -o nounset -o pipefail
+shopt -s inherit_errexit
+
+mkdir -p /srv/mail/home
+chown root:dovecot /srv/mail
+chmod 750 /srv/mail
+chown root:root /srv/mail/home
+chmod 755 /srv/mail/home
+
+while IFS= read -r line; do
+    address=$(cut -d ':' -f 1 <<< $line)
+    uid=$(cut -d ':' -f 3 <<< $line)
+    gid=$(cut -d ':' -f 4 <<< $line)
+    [[ -n $address && -n uid && -n gid ]] || continue
+    mkdir -vp "/srv/mail/home/$address"
+    chown -c $uid:$gid "/srv/mail/home/$address"
+    chmod 700 "/srv/mail/home/$address"
+done < /etc/dovecot/passwd
