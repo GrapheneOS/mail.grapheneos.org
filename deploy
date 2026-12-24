@@ -45,7 +45,7 @@ rsync -r --delete systemd/system/{doveadm-cleanup.service,doveadm-cleanup.timer,
 ssh $remote systemctl daemon-reload
 
 rsync --chmod=755 doveadm-cleanup prepare-backup remote-backup $remote:/usr/local/bin/
-rsync private/backup-public-key.txt private/cloud-archive.sh $remote:
+rsync --chmod=600 private/backup-public-key.txt private/cloud-archive.sh $remote:
 
 rsync nginx/{nginx.conf,mime.types} $remote:/etc/nginx/
 ssh $remote systemctl reload nginx
