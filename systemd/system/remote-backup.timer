@@ -1,5 +1,5 @@
 [Unit]
-Description=Perform remote backup backups daily
+Description=Perform remote backups daily
 
 [Timer]
 OnCalendar=daily
